@@ -1504,12 +1504,14 @@
                 document.getElementById("banner-image").src = scene.background;
                 const choicesDiv = document.getElementById("choices");
                 choicesDiv.innerHTML = "";
+                const fragment = document.createDocumentFragment();
                 scene.choices.forEach(choice => {
                     const button = document.createElement("button");
                     button.innerHTML = choice.text;
                     button.onclick = () => displayScene(choice.nextScene);
-                    choicesDiv.appendChild(button);
+                    fragment.appendChild(button);
                 });
+                choicesDiv.appendChild(fragment);
             }
 
             displayScene("intro");
